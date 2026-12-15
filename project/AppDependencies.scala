@@ -30,7 +30,7 @@ object AppDependencies {
     "uk.gov.hmrc" %% s"domain-$playVersion" % "13.0.0",
     "org.typelevel" %% "cats-core" % "2.13.0",
     "uk.gov.hmrc" %% "tax-year" % "6.0.0",
-    "uk.gov.hmrc" %% s"mongo-feature-toggles-client-$playVersion" % "3.1.0"
+    "uk.gov.hmrc" %% s"mongo-feature-toggles-client-$playVersion" % "3.2.0"
   )
 
   val test: Seq[ModuleID] = Seq(
