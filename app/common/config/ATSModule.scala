@@ -17,9 +17,9 @@
 package common.config
 
 import paye.connectors.{CachingNpsConnector, DefaultNpsConnector, NpsConnector}
-import sa.connectors.{CachingSAConnector, DefaultSAConnector, SAConnector}
 import play.api.inject.{Binding, Module}
 import play.api.{Configuration, Environment}
+import sa.connectors.{CachingSAConnector, DefaultSAConnector, SAConnector}
 import uk.gov.hmrc.crypto.{Decrypter, Encrypter}
 
 class ATSModule extends Module {
@@ -30,7 +30,6 @@ class ATSModule extends Module {
       bind[SAConnector].qualifiedWith("default").to[DefaultSAConnector],
       bind[NpsConnector].to[CachingNpsConnector],
       bind[NpsConnector].qualifiedWith("default").to[DefaultNpsConnector],
-      bind[Encrypter with Decrypter].toProvider[CryptoProvider],
-      bind[ApplicationStartUp].toSelf.eagerly()
+      bind[Encrypter with Decrypter].toProvider[CryptoProvider]
     )
 }
