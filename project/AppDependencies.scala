@@ -20,8 +20,8 @@ import sbt.*
 object AppDependencies {
 
   private val playVersion = "play-30"
-  private val hmrcMongoVersion = "2.14.0"
-  private val bootstrapVersion = "10.7.0"
+  private val hmrcMongoVersion = "2.15.0"
+  private val bootstrapVersion = "10.10.0"
 
   val compile: Seq[ModuleID] = Seq(
     filters,
@@ -30,7 +30,7 @@ object AppDependencies {
     "uk.gov.hmrc" %% s"domain-$playVersion" % "13.0.0",
     "org.typelevel" %% "cats-core" % "2.13.0",
     "uk.gov.hmrc" %% "tax-year" % "6.0.0",
-    "uk.gov.hmrc" %% s"mongo-feature-toggles-client-$playVersion" % "2.5.0"
+    "uk.gov.hmrc" %% s"mongo-feature-toggles-client-$playVersion" % "3.1.0"
   )
 
   val test: Seq[ModuleID] = Seq(

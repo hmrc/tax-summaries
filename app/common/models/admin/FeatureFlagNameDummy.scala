@@ -14,11 +14,10 @@
  * limitations under the License.
  */
 
-package common.config
+package common.models.admin
 
-import common.models.admin.AllFeatureFlags
-import uk.gov.hmrc.mongoFeatureToggles.model.FeatureFlagNamesLibrary
+import uk.gov.hmrc.mongoFeatureToggles.model.FeatureFlagName
 
-class ApplicationStartUp {
-  FeatureFlagNamesLibrary.addFlags(AllFeatureFlags.list)
+enum FeatureFlagNameDummy(val name: String) extends FeatureFlagName {
+  case DummyToggle extends FeatureFlagNameDummy("dummy")
 }
