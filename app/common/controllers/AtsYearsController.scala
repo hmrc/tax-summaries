@@ -27,7 +27,7 @@ import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
 
 import scala.concurrent.ExecutionContext
 
-class AtsYearsController @Inject()(
+class AtsYearsController @Inject() (
   atsYearsService: AtsYearsService,
   authJourney: AuthJourney,
   atsErrorHandler: ATSErrorHandler,

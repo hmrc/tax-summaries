@@ -36,19 +36,19 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class AtsYearsServiceSpec extends BaseSpec {
 
-  private implicit lazy val ec: ExecutionContext = inject[ExecutionContext]
+  private implicit lazy val ec: ExecutionContext                = inject[ExecutionContext]
   private implicit val request: Request[AnyContentAsEmpty.type] = FakeRequest()
 
   private val npsService = mock[NpsService]
-  private val saService = mock[SAService]
-  private val service = new AtsYearsService(npsService, saService)
+  private val saService  = mock[SAService]
+  private val service    = new AtsYearsService(npsService, saService)
 
   private val nino = testNino
   private val utr  = testUtr
 
-  private val endYear = 2024
+  private val endYear       = 2024
   private val numberOfYears = 4
-  private val allYears = List(2021, 2022, 2023, 2024)
+  private val allYears      = List(2021, 2022, 2023, 2024)
 
   private def paye(years: Int*): EitherT[Future, UpstreamErrorResponse, List[PayeAtsMiddleTier]] =
     EitherT.rightT[Future, UpstreamErrorResponse](
@@ -131,7 +131,9 @@ class AtsYearsServiceSpec extends BaseSpec {
 
     "return the error when PAYE fails" in {
       when(npsService.getAtsPayeDataMultipleYears(any(), any())(any()))
-        .thenReturn(EitherT.leftT[Future, List[PayeAtsMiddleTier]](UpstreamErrorResponse("Paye fails", INTERNAL_SERVER_ERROR)))
+        .thenReturn(
+          EitherT.leftT[Future, List[PayeAtsMiddleTier]](UpstreamErrorResponse("Paye fails", INTERNAL_SERVER_ERROR))
+        )
 
       call().left.map(_.statusCode) mustBe Left(INTERNAL_SERVER_ERROR)
     }

@@ -35,13 +35,15 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class AtsYearsControllerSpec extends BaseSpec {
 
-  private implicit val mat: Materializer = app.materializer
+  private implicit val mat: Materializer         = app.materializer
   private implicit lazy val ec: ExecutionContext = inject[ExecutionContext]
 
   private val mockService = mock[AtsYearsService]
   private val cc          = stubControllerComponents()
 
-  private def sut = new AtsYearsController(mockService, FakeAuthJourney, inject[ATSErrorHandler], cc)(cc.executionContext)
+  private def sut = new AtsYearsController(mockService, FakeAuthJourney, inject[ATSErrorHandler], cc)(
+    cc.executionContext
+  )
 
   private def call = sut.getAtsYears(Some("nino"), Some("utr"), true, true, 2024, 2024, 4)(FakeRequest())
 
@@ -54,7 +56,17 @@ class AtsYearsControllerSpec extends BaseSpec {
 
     "return the years as json" in {
       val years = AtsYears("utr", "John", "Smith", List(2021), List(2022, 2023, 2024))
-      when(mockService.getAtsYears(eqTo(Some("nino")), eqTo(Some("utr")), eqTo(true), eqTo(true), eqTo(2024), eqTo(2024), eqTo(4))(any(), any()))
+      when(
+        mockService.getAtsYears(
+          eqTo(Some("nino")),
+          eqTo(Some("utr")),
+          eqTo(true),
+          eqTo(true),
+          eqTo(2024),
+          eqTo(2024),
+          eqTo(4)
+        )(any(), any())
+      )
         .thenReturn(EitherT.rightT[Future, UpstreamErrorResponse](years))
 
       status(call) mustBe OK

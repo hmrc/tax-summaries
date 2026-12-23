@@ -28,7 +28,7 @@ import uk.gov.hmrc.http.{HeaderCarrier, UpstreamErrorResponse}
 
 import scala.concurrent.{ExecutionContext, Future}
 
-class AtsYearsService @Inject()(npsService: NpsService, saService: SAService)(implicit ec: ExecutionContext) {
+class AtsYearsService @Inject() (npsService: NpsService, saService: SAService)(implicit ec: ExecutionContext) {
 
   private type Result[A] = EitherT[Future, UpstreamErrorResponse, A]
 
@@ -44,7 +44,7 @@ class AtsYearsService @Inject()(npsService: NpsService, saService: SAService)(im
 
     val payeRange = (payeEndYear - numberOfYears + 1 to payeEndYear).toList
 
-    val saRange   = (saEndYear - numberOfYears + 1 to saEndYear).toList
+    val saRange = (saEndYear - numberOfYears + 1 to saEndYear).toList
 
     for {
       payeYears <- getPayeYears(nino, payeEnabled, payeRange)
