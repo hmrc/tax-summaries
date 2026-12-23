@@ -50,7 +50,7 @@ class SAService @Inject() (
                                }
     } yield jsonHelper.getAllATSData(rawTaxpayerJson, rawSelfAssessmentJson, utr, TAX_YEAR)
 
-  private def findAllYears(utr: String, range: Range)(implicit
+  private def findAllYears(utr: String, range: Seq[Int])(implicit
     hc: HeaderCarrier,
     request: Request[_]
   ): Future[InterimResult] = {
@@ -88,7 +88,7 @@ class SAService @Inject() (
     request: Request[_]
   ): Future[InterimResult] = {
     val failedYear = firstFailure.failureInfo.head.failedYear
-    findAllYears(utr, failedYear to failedYear)
+    findAllYears(utr, Seq(failedYear))
       .map { secondTryResult =>
         val secondSeqFailureInfo = if (secondTryResult.failureInfo.isEmpty) {
           Nil
@@ -106,14 +106,20 @@ class SAService @Inject() (
   def getATSList(utr: String, startYear: Int, endYear: Int)(implicit
     hc: HeaderCarrier,
     request: Request[_]
+  ): EitherT[Future, UpstreamErrorResponse, Seq[Int]] =
+    getATSListForYears(utr, Range(endYear, startYear, -1))
+
+  def getATSListForYears(utr: String, years: Seq[Int])(implicit
+    hc: HeaderCarrier,
+    request: Request[_]
   ): EitherT[Future, UpstreamErrorResponse, Seq[Int]] = {
-    val futureResult = findAllYears(utr, Range(endYear, startYear, -1)).flatMap {
+    val futureResult = findAllYears(utr, years).flatMap {
       case ir @ InterimResult(_, Seq(_), _) => retry(utr, ir)
       case ir                               => Future.successful(ir)
     }
 
     EitherT(
-      futureResult.map(toEither(endYear - startYear))
+      futureResult.map(toEither(years.size))
     ).map(_.sorted)
   }
 

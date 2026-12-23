@@ -5,6 +5,7 @@
 # GET   /:UTR/has_summary_for_previous_period     controllers.AtsSaDataController.hasAts(UTR: String)
 # GET   /:UTR/:ENDYEAR/:NUMBEROFYEARS/ats-list    controllers.AtsSaDataController.getAtsSaList(UTR: String, ENDYEAR: Int, NUMBEROFYEARS: Int)
 GET   /government-spend/:TAX_YEAR                 common.controllers.GovernmentSpendController.getGovernmentSpend(TAX_YEAR: Int)
+GET   /ats-tax-years                              common.controllers.AtsYearsController.getAtsYears(NINO: Option[String], UTR: Option[String], PAYE_ENABLED: Boolean, SA_ENABLED: Boolean, PAYE_ENDYEAR: Int, SA_ENDYEAR: Int, NUMBEROFYEARS: Int)
 
 
 
