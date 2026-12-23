@@ -281,6 +281,32 @@ class SAServiceSpec extends BaseSpec {
     }
   }
 
+  "getATSListForYears" must {
+
+    "only call SA for the requested years and return them" in {
+      whenClausesForSA(endTaxYear = currentTaxYear, responseStatusesToMockForSA = Seq(OK))
+      whenClausesForATSCalculations(endTaxYear = currentTaxYear, values = Seq(BigDecimal(1)))
+
+      whenReady(
+        service.getATSListForYears(testUtr, Seq(currentTaxYear))(mock[HeaderCarrier], mock[Request[_]]).value
+      ) { result =>
+        result mustBe Right(Seq(currentTaxYear))
+        verifySA(endTaxYear = currentTaxYear, expectedNumberOfCalls = Seq(1))
+        verify(saConnectorCaching, times(1)).connectToSelfAssessment(any(), any())(any[HeaderCarrier], any())
+      }
+    }
+
+    "return NOT_FOUND when the only requested year is not found" in {
+      whenClausesForSA(endTaxYear = currentTaxYear, responseStatusesToMockForSA = Seq(NOT_FOUND))
+
+      whenReady(
+        service.getATSListForYears(testUtr, Seq(currentTaxYear))(mock[HeaderCarrier], mock[Request[_]]).value
+      ) { result =>
+        result mustBe Left(UpstreamErrorResponse("Not_Found", NOT_FOUND))
+      }
+    }
+  }
+
   "getATSList" must {
 
     "return no years if no liability at all but not ALL tax years return not found" in {
